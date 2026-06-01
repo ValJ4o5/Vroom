@@ -3,15 +3,23 @@ const cors = require("cors");
 require("dotenv").config();
 
 const pool = require("./config/db");
+const app = express();
 
 const userRoutes = require("./routes/userRoutes");
+const carRoutes = require("./routes/carRoutes");
+const listingRoutes = require("./routes/listingRoutes");
+const favoriteRoutes = require("./routes/favoriteRoutes");
 
-const app = express();
+
 
 app.use(cors());
 app.use(express.json());
 
 app.use("/api/users", userRoutes);
+app.use("/api/cars", carRoutes);
+app.use("/api/listings", listingRoutes);
+app.use("/api/favorites", favoriteRoutes);
+
 
 pool.connect()
     .then(() => {
