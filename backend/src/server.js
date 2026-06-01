@@ -9,6 +9,7 @@ const userRoutes = require("./routes/userRoutes");
 const carRoutes = require("./routes/carRoutes");
 const listingRoutes = require("./routes/listingRoutes");
 const favoriteRoutes = require("./routes/favoriteRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 
 
@@ -19,6 +20,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/cars", carRoutes);
 app.use("/api/listings", listingRoutes);
 app.use("/api/favorites", favoriteRoutes);
+app.use("/api/auth", authRoutes);
 
 
 pool.connect()
