@@ -1,11 +1,15 @@
+import { BrowserRouter } from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+import AppRouter from "./routes/AppRouter";
+
 function App() {
-  return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-900">
-        <h1 className="text-5xl font-bold text-white">
-          Vroom 🚗
-        </h1>
-      </div>
-  )
+    return (
+        <BrowserRouter>
+            <Navbar />
+            <AppRouter />
+        </BrowserRouter>
+    );
 }
 
-export default App
+export default App;
