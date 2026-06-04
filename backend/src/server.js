@@ -11,6 +11,8 @@ const listingRoutes = require("./routes/listingRoutes");
 const favoriteRoutes = require("./routes/favoriteRoutes");
 const authRoutes = require("./routes/authRoutes");
 
+const errorHandler = require("./middleware/errorHandler");
+
 
 
 app.use(cors());
@@ -22,6 +24,7 @@ app.use("/api/listings", listingRoutes);
 app.use("/api/favorites", favoriteRoutes);
 app.use("/api/auth", authRoutes);
 
+app.use(errorHandler);
 
 pool.connect()
     .then(() => {
